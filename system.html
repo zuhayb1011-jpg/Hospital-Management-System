@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Management System</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f7fb;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #988078, #e4b6a8);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav button {
+      border: none;
+      background: #2b7cff;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    nav button:hover {
+      background: #d8a799;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #2b7cff;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      grid-column: 1 / -1;
+      background: #2b7cff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eee;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f0f4ff;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏥 Hospital Management System</h1>
+    <p>Simple HTML, CSS & JavaScript Project</p>
+    
+  </header>
+
+  <nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('patients')">Patients</button>
+    <button onclick="showSection('appointments')">Appointments</button>
+    <button onclick="showSection('abouts')">abouts</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="card">
+      <h2>Dashboard</h2>
+      <p>Welcome to the Hospital Management System.</p>
+      <ul>
+        <li>Total dadka: <strong id="totalPatients">0</strong></li>
+        <li>Total qiimaha: <strong id="totalAppointments">0</strong></li>
+        
+      </ul>
+    </div>
+
+    <!-- Patients -->
+    <div id="patients" class="card hidden">
+      <h2>Add Patient</h2>
+      <form id="patientForm">
+        <input type="text" id="name" placeholder="Patient Name" required />
+        <input type="number" id="page" placeholder="Age" required />
+        <select id="gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+        <input type="text" id="disease" placeholder="Disease" required />
+        <button onclick="submit">Add Patient</button>
+      </form>
+
+      <table>
+        <thead>
+          
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Disease</th>
+          
+        </thead>
+        <tbody id="patientTable"></tbody>
+      </table>
+    </div>
+
+    <!-- Appointments -->
+    <div id="appointments" class="card hidden">
+      <h2>Add Appointment</h2>
+      <form id="appointmentForm">
+        <input type="text" id="apName" placeholder="Patient Name" required />
+        <input type="text" id="doctor" placeholder="Doctor Name" required />
+        <input type="date" id="date" required />
+        <button type="submit">Add Appointment</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <footer>
+    @ 2026 hospital system ny EN. S U H E I P abdullahi abdirahman
+  </footer>
+
+  <script>
+    const sections = ['dashboard', 'patients', 'appointments'];
+    const patientTable = document.getElementById('patientTable');
+    const appointmentTable = document.getElementById('appointmentTable');
+
+    let patientCount = 0;
+    let appointmentCount = 0;
+
+    function showSection(id) {
+      sections.forEach(sec => {
+        document.getElementById(sec).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    document.getElementById('patientForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = pname.value;
+      const age = page.value;
+      const gender = pgender.value;
+      const disease = pdisease.value;
+
+      const row = `<tr><td>${name}</td><td>${age}</td><td>${gender}</td><td>${disease}</td></tr>`;
+      patientTable.innerHTML += row;
+
+      patientCount++;
+      document.getElementById('totalPatients').innerText = patientCount;
+
+      this.reset();
+    });
+
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const p = apName.value;
+      const d = doctor.value;
+      const dt = date.value;
+
+      const row = `<tr><td>${p}</td><td>${d}</td><td>${dt}</td></tr>`;
+      appointmentTable.innerHTML += row;
+
+      appointmentCount++;
+      document.getElementById('totalAppointments').innerText = appointmentCount;
+
+      this.reset();
+    });
+  </script>
+  
+</body>
+</html>

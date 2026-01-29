@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Login</title>
+  <a href="system.html"></a>
+  <a href="main_page.html"></a>
+  <a href="index.html"></a>
+    
+
+  <style>
+  :root{
+  --bg:hwb(238 58% 15%);
+  --card:#f5f3ff;
+  --primary:hsl(9, 31%, 63%);
+  --text:#d8aa96;
+  --muted:#d4a897;
+  --border:white;
+}
+
+
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#020617,#0f172a);
+  font-family:system-ui,sans-serif;
+}
+
+.container{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:35%;
+  padding:60px;
+  color:#fff;
+  background:linear-gradient(160deg,hsl(239, 55%, 75%),#e89c86 60%,#8fb4ef);
+}
+
+.logo{
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.site-info h1{
+  font-size:2.4rem;
+  margin-top:80px;
+}
+
+.site-info p{
+  margin-top:20px;
+  max-width:300px;
+  color:#cbd5f5;
+}
+
+/* AUTH PANEL */
+.auth-panel{
+  width:65%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.auth-card{
+  width:100%;
+  max-width:420px;
+  background:var(--card);
+  padding:35px;
+  border-radius:20px;
+  box-shadow:0 30px 60px rgba(0,0,0,.25);
+}
+
+.auth-header h2{
+  margin:0;
+  font-size:1.6rem;
+}
+
+.auth-header p{
+  margin-top:6px;
+  color:var(--muted);
+}
+
+.form-group{
+  margin-top:18px;
+}
+
+label{
+  font-size:14px;
+  color:var(--muted);
+}
+
+input{
+  margin-top:6px;
+  width:100%;
+  padding:14px 16px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#f8fafc;
+  transition:.2s;
+}
+
+input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(59,130,246,.2);
+}
+
+.btn-primary{
+  margin-top:22px;
+  width:100%;
+  padding:14px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn-primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 25px rgba(240, 177, 143, 0.4);
+}
+
+.switch-auth{
+  margin-top:20px;
+  text-align:center;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.switch-auth span{
+  color:var(--primary);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .auth-panel{width:100%;}
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="appContainer">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="logo" id="siteLogo">YourLogo</div>
+
+      <div class="site-info" id="siteInfo">
+        <h1 id="siteTitle">Create your New Account</h1>
+        <p>
+          Securely access your dashboard and continue building with confidence.
+        </p>
+      </div>
+    </aside>
+
+    <section class="auth-panel" id="authPanel">
+
+      <div class="top-bar" id="topBar">
+        <!-- From Uiverse.io by mobinkakei --> 
+        <label class="label">
+            <div class="toggle">
+                <input class="toggle-state" id="darkMode" type="checkbox" name="check" value="check">
+                <div class="indicator" id="indicator"></div>
+            </div>
+        </label>
+      </div>
+
+      <div class="auth-card" id="authCard">
+
+        <!-- LOGIN -->
+        <form class="login-form" id="loginForm">
+          <div class="auth-header">
+            <h2>Sign in</h2>
+            <p>Enter your credentials</p>
+          </div>
+
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="labelPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="••••••••" value="show" />
+            <!-- <div class="passRules">
+                <p id="characters">✔ 8 characters long</p>
+                <p id="uppercase">✔ One uppercase</p>
+                <p id="oneSymbol">✔ add atleast one Symbol</p>
+            </div> -->
+            
+          </div>
+
+          <div class="form-options">
+            <label class="remember">
+              <input id="rememberMe" type="checkbox" />
+              Remember me
+            </label>
+          </div>
+
+          <button class="btn-primary" id="loginBtn" type="button">
+            Sign In
+          </button>
+
+          <div class="switch-auth">
+            Don’t have an account?
+            <span id="switchToSignup">Sign up</span>
+          </div>
+        </form>
+
+        <!-- SIGN UP -->
+        <form class="signup-form" id="signupForm">
+          <div class="auth-header">
+            <h2>Create account</h2>
+            <p>Get started in seconds</p>
+          </div>
+
+          <div class="form-group">
+            <label for="signupName" id="signupNamelabel">Name</label>
+            <input id="signupNameinput" type="text" placeholder="Your name" />
+            <p id="signupNameError" class="errorMessege"></p>
+          </div>
+<!-- 
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input id="signupEmail" type="email" placeholder="you@example.com" />
+          </div> -->
+
+          <div class="form-group">
+            <label for="labelPassword" id="labelPassword">Password</label>
+            <input id="signupPassword" type="password" placeholder="Create a password" />
+            <p id="passMessege" class="errorMessege"></p>
+            <p></p>
+            <label for="labelPassword" id="signuplabelPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" placeholder="Confirm a password" />
+            <p id="errorMessege" class="errorMessege"></p>
+            <div class="passRules">
+                <p id="characters">√  8 characters long</p>
+                <p id="uppercase">√  One uppercase</p>
+                <p id="oneSymbol">√  add atleast one Symbol</p>
+            </div>
+
+            <div class="form-group">
+            <label for="signupEmail" id="labelEmail">Email</label>
+            <input id="signupEmail" type="email" placeholder="you@example.com" />
+            <p id="errorEmail" class="errorMessege"></p>
+          </div>
+          </div>
+
+          <button class="btn-primary" id="signupBtn" type="button">
+            Sign Up
+          </button>
+
+          <div class="switch-auth">
+            Already have an account?
+            <span id="switchToLogin">Sign in</span>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+  </div>
+  
+  <script>
+    let switchToSignup = document.getElementById("switchToSignup")
+    let signupform = document.getElementById('signupForm')
+    let loginform = document.getElementById('loginForm')
+    let switchToLogin = document.getElementById('switchToLogin')
+    let siteTitle = document.getElementById('siteTitle')
+    switchToSignup.addEventListener("click",()=>{
+        
+        loginform.style.display='none'
+        signupform.style.display='block'
+        siteTitle.innerHTML="Create your New Account"
+      
+    })
+    switchToLogin.addEventListener('click',()=>{
+        loginform.style.display='block'
+        signupform.style.display='none'
+      
+        siteTitle.innerHTML="Welcome Back"
+    })
+  </script>
+  <script src="main.js"></script>
+
+</body>
+</html>
